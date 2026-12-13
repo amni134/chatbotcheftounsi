@@ -1,0 +1,618 @@
+/* SECTION 1 : palettes de couleurs (thèmes) et réglages généraux */
+:root,
+[data-theme="harissa"] {
+  /* Harissa : rouge piment et safran (thème par défaut) */
+  --primaire: #b3261e;
+  --primaire-2: #d9531e;
+  --accent: #f2a900;
+  --secondaire: #6b7a3a;
+  --surface: #fff8ec;
+  --bulle-bot: #ffffff;
+  --texte: #3b2a20;
+  --texte-doux: #7a6455;
+  --fond: #fbeccd;
+  --halo-1: #f7d9a8;
+  --halo-2: #f0b58a;
+  --bordure: #e3cfa9;
+}
+
+[data-theme="sidi-bou-said"] {
+  /* Sidi Bou Saïd : bleu des portes et murs blancs */
+  --primaire: #1d5fa8;
+  --primaire-2: #2f86d6;
+  --accent: #ffd166;
+  --secondaire: #1d7a8c;
+  --surface: #f7fbff;
+  --bulle-bot: #ffffff;
+  --texte: #12324f;
+  --texte-doux: #56718c;
+  --fond: #dcecfb;
+  --halo-1: #b9dbff;
+  --halo-2: #ffe7a8;
+  --bordure: #c9dcef;
+}
+
+[data-theme="zitouna"] {
+  /* Zitouna : vert olivier et or de l'huile d'olive */
+  --primaire: #556b2f;
+  --primaire-2: #7a8f3a;
+  --accent: #d9b44a;
+  --secondaire: #4f6d2a;
+  --surface: #fbfcf6;
+  --bulle-bot: #ffffff;
+  --texte: #283316;
+  --texte-doux: #5f6d48;
+  --fond: #e8eed8;
+  --halo-1: #d4e0b8;
+  --halo-2: #f2e2b3;
+  --bordure: #cfd9b8;
+}
+
+[data-theme="sahara"] {
+  /* Sahara : dunes de Douz, sable et terre cuite */
+  --primaire: #c4622d;
+  --primaire-2: #e08b3c;
+  --accent: #f6d28b;
+  --secondaire: #9e5a2b;
+  --surface: #fffaf2;
+  --bulle-bot: #ffffff;
+  --texte: #422614;
+  --texte-doux: #7f5d47;
+  --fond: #f7e6ce;
+  --halo-1: #f5d2a4;
+  --halo-2: #eab78a;
+  --bordure: #e2c7a4;
+}
+
+[data-theme="menthe"] {
+  /* Thé à la menthe : vert menthe fraîche et ambre */
+  --primaire: #1e7a5a;
+  --primaire-2: #2fa37a;
+  --accent: #e9b949;
+  --secondaire: #217356;
+  --surface: #f5fcf9;
+  --bulle-bot: #ffffff;
+  --texte: #133b2d;
+  --texte-doux: #4e7869;
+  --fond: #dcf3ea;
+  --halo-1: #b9e8d6;
+  --halo-2: #f7dfa6;
+  --bordure: #bfe2d4;
+}
+
+[data-theme="nuit"] {
+  /* Nuit : mode sombre reposant */
+  --primaire: #e4574b;
+  --primaire-2: #b8372d;
+  --accent: #f2a900;
+  --secondaire: #8ba856;
+  --surface: #1f1a17;
+  --bulle-bot: #2b2420;
+  --texte: #f5ece6;
+  --texte-doux: #b8a89e;
+  --fond: #120f0d;
+  --halo-1: #2e1d17;
+  --halo-2: #241914;
+  --bordure: #3d332d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
+  color: var(--texte);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 20% 20%, var(--halo-1) 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, var(--halo-2) 0, transparent 40%),
+    var(--fond);
+  transition: background 0.4s, color 0.3s;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SECTION 2 : conteneur, en-tête et panneau des palettes */
+.chat {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  max-height: 820px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(60, 30, 10, 0.3);
+  transition: background 0.4s;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primaire), var(--primaire-2));
+  border-bottom: 5px solid var(--accent);
+}
+
+.avatar {
+  font-size: 28px;
+  background: #fff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.titre {
+  flex: 1;
+  min-width: 0;
+}
+
+.titre h1 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.titre p {
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+.point {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6dff7a;
+  margin-right: 4px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+.btn-entete {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-entete:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
+}
+
+/* Panneau des palettes */
+.palettes {
+  position: absolute;
+  top: 81px;
+  right: 12px;
+  left: 12px;
+  z-index: 20;
+  background: var(--bulle-bot);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: apparition 0.2s ease;
+}
+
+.palettes[hidden] {
+  display: none;
+}
+
+.palettes-titre {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texte-doux);
+  margin-bottom: 8px;
+}
+
+.liste-palettes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.palette {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.palette:hover {
+  transform: translateY(-1px);
+}
+
+.palette.active {
+  border: 2px solid var(--primaire);
+  font-weight: 700;
+}
+
+.pastille {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* SECTION 3 : messages (bulles) et animations */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.bulle {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  line-height: 1.45;
+  font-size: 14.5px;
+  animation: apparition 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  align-self: flex-start;
+  background: var(--bulle-bot);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--primaire);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.saisie-en-cours span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--secondaire);
+  animation: saut 1s infinite;
+}
+
+.saisie-en-cours span:nth-child(2) { animation-delay: 0.15s; }
+.saisie-en-cours span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes saut {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(-6px); }
+}
+
+.petit,
+.correspondance {
+  display: block;
+  font-size: 12px;
+  color: var(--texte-doux);
+  margin: 2px 0 8px;
+}
+
+/* Boutons pilules de recettes dans les réponses du bot */
+.btn-recette {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 5px 2px 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #2b1d0e;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.btn-recette:hover {
+  transform: scale(1.03);
+  filter: brightness(0.95);
+}
+
+/* SECTION 4 : carte de recette */
+.carte {
+  min-width: 240px;
+}
+
+.carte h3 {
+  font-family: Georgia, serif;
+  color: var(--primaire);
+  font-size: 19px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+
+.badge {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.badge.tag {
+  background: transparent;
+  border: 1px solid var(--secondaire);
+  color: var(--secondaire);
+}
+
+.compteur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 2px;
+  font-size: 13px;
+}
+
+.compteur button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.compteur button:hover {
+  background: var(--fond);
+}
+
+.compteur b {
+  min-width: 22px;
+  text-align: center;
+}
+
+.carte h4 {
+  margin: 12px 0 4px;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texte);
+}
+
+.ingr {
+  list-style: none;
+}
+
+.ingr li {
+  border-bottom: 1px dotted var(--bordure);
+  padding: 4px 0;
+  font-size: 13.5px;
+}
+
+.ingr label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ingr label span {
+  flex: 1;
+}
+
+.ingr input {
+  accent-color: var(--primaire);
+  width: 15px;
+  height: 15px;
+}
+
+.ingr input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.etapes {
+  padding-left: 20px;
+  font-size: 13.5px;
+}
+
+.etapes li {
+  margin-bottom: 6px;
+}
+
+.astuce {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--fond);
+  font-size: 12.5px;
+  border-left: 3px solid var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.btn-action {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-action:hover {
+  background: var(--fond);
+}
+
+.btn-action.actif {
+  background: var(--primaire);
+  color: #fff;
+  border-color: var(--primaire);
+}
+
+/* SECTION 5 : suggestions, formulaire de saisie et responsive */
+.suggestions {
+  display: flex;
+  gap: 6px;
+  padding: 6px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestions button {
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--bulle-bot);
+  color: var(--texte);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.suggestions button:hover {
+  border-color: var(--primaire);
+  background: var(--fond);
+}
+
+.saisie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--bordure);
+}
+
+.saisie input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--bulle-bot);
+  color: var(--texte);
+  font-size: 14px;
+}
+
+.btn-micro,
+.btn-envoyer {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.btn-micro {
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+}
+
+.btn-micro.ecoute {
+  background: var(--primaire);
+  color: #fff;
+  animation: pulse 1s infinite;
+}
+
+.btn-envoyer {
+  background: var(--primaire);
+  color: #fff;
+}
+
+.btn-envoyer:hover,
+.btn-micro:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 500px) {
+  .chat {
+    border-radius: 0;
+    max-height: none;
+  }
+  .palettes {
+    top: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

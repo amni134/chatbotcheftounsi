@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="harissa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chef Tounsi chatbot de cuisine tunisienne en HTML, CSS et JavaScript">
+  <title>Chef Tounsi — Chatbot de cuisine tunisienne</title>
+  <link rel="stylesheet" href="chefTounsi.css">
+</head>
+<body>
+  <!-- SECTION 1 : en-tête du chat (avatar, titre, boutons d'action) -->
+  <main class="chat">
+    <header class="entete">
+      <div class="avatar" aria-hidden="true">👨‍🍳</div>
+      <div class="titre">
+        <h1>Chef Tounsi</h1>
+        <p><span class="point"></span> En ligne · <span id="compteur">21</span> recettes tunisiennes</p>
+      </div>
+      <button id="btn-favoris" class="btn-entete" title="Mes favoris" aria-label="Mes favoris">♥</button>
+      <button id="btn-theme" class="btn-entete" title="Changer de palette" aria-label="Changer de palette" aria-expanded="false" aria-controls="palettes">🎨</button>
+      <button id="reset" class="btn-entete" title="Nouvelle conversation" aria-label="Nouvelle conversation">↻</button>
+    </header>
+
+    <!-- Panneau des palettes de couleurs (caché par défaut, rempli par JavaScript) -->
+    <div id="palettes" class="palettes" hidden>
+      <p class="palettes-titre">Choisis ta palette</p>
+      <div id="liste-palettes" class="liste-palettes"></div>
+    </div>
+
+    <!-- SECTION 2 : zone des messages et suggestions (remplies par JavaScript) -->
+    <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
+    <div id="suggestions" class="suggestions" aria-label="Suggestions rapides"></div>
+
+    <!-- SECTION 3 : formulaire d'envoi (texte + micro) -->
+    <form id="formulaire" class="saisie" autocomplete="off">
+      <button type="button" id="micro" class="btn-micro" title="Parler au chef" aria-label="Dictée vocale" hidden>🎤</button>
+      <input id="champ" type="text" maxlength="200" placeholder="Écris ton message... (ex : j'ai des œufs)" aria-label="Message">
+      <button type="submit" class="btn-envoyer" aria-label="Envoyer">➤</button>
+    </form>
+  </main>
+
+  <script src="chefTounsi.js"></script>
+</body>
+</html>
